@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Undertale Battle Test</title>
+  <style>
+    body { margin:0; background:black; display:flex; justify-content:center; align-items:center; height:100vh; }
+    #battle { position:relative; width:400px; height:300px; background:#111; border:3px solid white; overflow:hidden; }
+    #heart { width:20px; height:20px; background:red; position:absolute; top:140px; left:190px; border-radius:50%; }
+    .boneH { width:10px; height:60px; background:white; position:absolute; top:100px; left:400px; animation: boneH 3s linear infinite; }
+    .boneV { width:60px; height:10px; background:white; position:absolute; top:-20px; left:150px; animation: boneV 3s linear infinite; }
+    @keyframes boneH { from{ left:400px; } to{ left:-20px; } }
+    @keyframes boneV { from{ top:-20px; } to{ top:300px; } }
+  </style>
+</head>
+<body>
+  <div id="battle">
+    <div id="heart"></div>
+    <div class="boneH"></div>
+    <div class="boneV"></div>
+  </div>
+
+  <script>
+    const heart = document.getElementById('heart');
+    const step = 10;
+
+    // stop arrow keys from scrolling page
+    window.addEventListener("keydown", e => {
+      if(["ArrowUp","ArrowDown","ArrowLeft","ArrowRight"].includes(e.key)) e.preventDefault();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      let top = parseInt(heart.style.top);
+      let left = parseInt(heart.style.left);
+
+      if(e.key==='ArrowUp') top -= step;
+      if(e.key==='ArrowDown') top += step;
+      if(e.key==='ArrowLeft') left -= step;
+      if(e.key==='ArrowRight') left += step;
+
+      // keep inside the battle box
+      heart.style.top = Math.max(0, Math.min(280, top)) + 'px';
+      heart.style.left = Math.max(0, Math.min(380, left)) + 'px';
+    });
+  </script>
+</body>
+</html>
